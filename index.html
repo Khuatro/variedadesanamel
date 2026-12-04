@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variedades Anamel | Higiene y Belleza</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="container header-content">
+      <div>
+        <h1>Variedades Anamel</h1>
+        <p class="subtitle">Higiene y Belleza</p>
+      </div>
+      <div class="search-box">
+        <input type="text" id="buscador" placeholder="Buscar Nivea, shampoo, Evenflo, jabón...">
+        <button type="button" id="btn-limpiar" class="btn-limpiar oculto" title="Limpiar búsqueda">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de filtros y ordenamiento -->
+  <div class="controles-catalogo container">
+    <nav class="categorias" id="filtros-categoria">
+      <button class="btn-filtro activo" data-categoria="todos">Todos</button>
+      <button class="btn-filtro" data-categoria="piel">Cuidado de la Piel</button>
+      <button class="btn-filtro" data-categoria="cabello">Cabello</button>
+      <button class="btn-filtro" data-categoria="higiene-hogar">Higiene y Hogar</button>
+      <button class="btn-filtro" data-categoria="bebe">Bebé y Maternidad</button>
+    </nav>
+
+    <div class="orden-box">
+      <label for="ordenar">Ordenar:</label>
+      <select id="ordenar">
+        <option value="defecto">Destacados</option>
+        <option value="nombre-asc">Nombre: A - Z</option>
+        <option value="nombre-desc">Nombre: Z - A</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Cuadrícula del catálogo -->
+  <main class="container">
+    <div id="catalogo-grid" class="grid-productos"></div>
+    <p id="sin-resultados" class="mensaje-vacio oculto">
+      No se encontraron productos que coincidan con tu búsqueda.
+    </p>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>&copy; 2026 Variedades Anamel - Higiene y Belleza. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
