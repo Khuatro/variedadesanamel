@@ -1,5 +1,5 @@
 // WhatsApp de la tienda: código de país 502 + 8 dígitos, SIN espacios ni signos
-const TELEFONO_WHATSAPP = "50244619770";
+const TELEFONO_WHATSAPP = "50242027811";
 
 // Carpeta donde van las fotos reales de cada producto (junto a tu index.html)
 const CARPETA_IMG = "img/";
