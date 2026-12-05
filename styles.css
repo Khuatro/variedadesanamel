@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,800;1,800&family=Montserrat:wght@600;700&display=swap');
 
 :root {
   --rosa: #d94f78;
@@ -83,21 +83,23 @@ main.container { flex: 1; }
 }
 
 .header h1 {
-  font-family: 'Fraunces', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 800;
-  font-size: clamp(2.3rem, 6.5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -1.5px;
+  font-style: italic;
+  font-size: clamp(2.4rem, 6.8vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.5px;
   text-shadow: 0 6px 28px rgba(58, 29, 51, 0.35);
 }
 
 .subtitle {
   display: inline-block;
   margin-top: 14px;
-  padding: 7px 18px;
-  font-size: 0.74rem;
+  padding: 8px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 2.8px;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--ciruela);
   background: linear-gradient(120deg, var(--durazno), #ffd3b8);
