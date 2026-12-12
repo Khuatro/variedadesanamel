@@ -224,8 +224,7 @@ main.container { flex: 1; }
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   box-shadow: 0 6px 18px -10px rgba(43, 28, 42, 0.22);
-  opacity: 0;
-  animation: aparecer 0.6s cubic-bezier(.2, .8, .2, 1) forwards;
+  animation: aparecer 0.6s cubic-bezier(.2, .8, .2, 1) both;
   transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), box-shadow 0.35s, border-color 0.35s;
 }
 
@@ -413,6 +412,28 @@ main.container { flex: 1; }
 }
 .detalle-imagen:hover img { transform: scale(1.08); }
 .detalle-imagen .badge { top: 18px; left: 18px; }
+
+/* Galería: columna con la foto principal y miniaturas debajo */
+.galeria { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.galeria .detalle-imagen { flex: 1; }
+
+.miniaturas { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; }
+
+.miniatura {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 2px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 45%, #fff 0%, var(--durazno-claro) 70%, var(--rosa-claro) 100%);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.miniatura img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.miniatura:hover { transform: translateY(-3px); border-color: var(--rosa); }
+.miniatura.activa { border-color: var(--rosa); box-shadow: 0 8px 16px -8px rgba(217, 79, 120, 0.8); }
 
 .detalle-info { display: flex; flex-direction: column; justify-content: center; }
 

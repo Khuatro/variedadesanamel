@@ -8,6 +8,15 @@ const CARPETA_IMG = "img/";
   Para agregar especificaciones propias a un producto (opcional), añade este campo:
   especificaciones: [["Aroma", "Fresco"], ["Tipo de piel", "Todo tipo"]]
   Se mostrarán en la página de detalle junto con las que se calculan solas.
+
+  Para agregar MÁS FOTOS a un producto (opcional), añade este campo:
+  imagenes: ["nivea-crema-lata-20ml-2.jpg", "nivea-crema-lata-20ml-3.jpg"]
+  La foto de "imagen" sigue siendo la portada; las de "imagenes" se suman en la galería.
+  Todas las fotos van dentro de la carpeta img/.
+
+  Ejemplo completo:
+  { id: 5, nombre: "...", categoria: "piel", etiqueta: "...", descripcion: "...",
+    imagen: "foto-1.jpg", imagenes: ["foto-2.jpg", "foto-3.jpg"] },
 */
 const productos = [
   // --- CUIDADO DE LA PIEL ---

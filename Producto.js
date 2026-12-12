@@ -19,12 +19,34 @@
     .map(([clave, valor]) => `<tr><th>${clave}</th><td>${valor}</td></tr>`)
     .join("");
 
+  // Galería: la foto de portada + las fotos extra del campo "imagenes" (si existen)
+  const fotos = [prod.imagen, ...(Array.isArray(prod.imagenes) ? prod.imagenes : [])];
+
+  const miniaturas =
+    fotos.length > 1
+      ? `<div class="miniaturas">` +
+        fotos
+          .map(
+            (foto, i) => `
+          <button type="button" class="miniatura${i === 0 ? " activa" : ""}" data-foto="${foto}"
+                  aria-label="Ver foto ${i + 1} de ${fotos.length}">
+            <img src="${CARPETA_IMG}${foto}" alt="${prod.nombre} - foto ${i + 1}"
+                 onerror="this.onerror=null;this.src='${IMAGEN_RESPALDO}'">
+          </button>`
+          )
+          .join("") +
+        `</div>`
+      : "";
+
   contenedor.innerHTML = `
     <article class="detalle">
-      <div class="detalle-imagen">
-        <span class="badge">${prod.etiqueta}</span>
-        <img src="${CARPETA_IMG}${prod.imagen}" alt="${prod.nombre}"
-             onerror="this.onerror=null;this.src='${IMAGEN_RESPALDO}'">
+      <div class="galeria">
+        <div class="detalle-imagen">
+          <span class="badge">${prod.etiqueta}</span>
+          <img id="foto-principal" src="${CARPETA_IMG}${fotos[0]}" alt="${prod.nombre}"
+               onerror="this.onerror=null;this.src='${IMAGEN_RESPALDO}'">
+        </div>
+        ${miniaturas}
       </div>
 
       <div class="detalle-info">
@@ -41,6 +63,17 @@
       </div>
     </article>
   `;
+
+  // Cambiar la foto principal al tocar una miniatura
+  const fotoPrincipal = document.getElementById("foto-principal");
+  const botones = contenedor.querySelectorAll(".miniatura");
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      fotoPrincipal.src = CARPETA_IMG + boton.dataset.foto;
+      botones.forEach((b) => b.classList.remove("activa"));
+      boton.classList.add("activa");
+    });
+  });
 
   // Productos relacionados de la misma categoría
   const relacionados = productos
