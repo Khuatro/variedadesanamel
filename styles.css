@@ -475,6 +475,52 @@ main.container { flex: 1; }
 .detalle-acciones .btn-grande { flex: 1 1 200px; padding: 16px 20px; font-size: 1rem; }
 .btn-volver-grande { display: inline-flex; margin-top: 16px; padding: 14px 26px; }
 
+/* ---------- CARRUSEL "TAMBIÉN TE PUEDE INTERESAR" ---------- */
+.carrusel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 56px 0 18px;
+}
+.carrusel-cabecera .titulo-seccion { margin: 0; }
+
+.carrusel-flechas { display: flex; gap: 10px; }
+
+.flecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding-bottom: 4px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(120deg, var(--rosa-oscuro), var(--rosa));
+  box-shadow: 0 10px 20px -8px rgba(217, 79, 120, 0.8);
+  transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+}
+.flecha:hover:not(:disabled) { transform: scale(1.1); }
+.flecha:active:not(:disabled) { transform: scale(0.95); }
+.flecha:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+
+.carrusel-pista {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 70px;
+  padding: 10px 4px 34px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.carrusel-pista .card { flex: 0 0 min(290px, 78%); scroll-snap-align: start; }
+
 .titulo-seccion {
   margin: 56px 0 22px;
   font-family: 'Fraunces', serif;

@@ -21,8 +21,14 @@
     <div id="detalle"></div>
 
     <section id="relacionados" class="oculto">
-      <h2 class="titulo-seccion">También te puede interesar</h2>
-      <div id="relacionados-grid" class="grid-productos"></div>
+      <div class="carrusel-cabecera">
+        <h2 class="titulo-seccion">También te puede interesar</h2>
+        <div class="carrusel-flechas" id="carrusel-flechas">
+          <button type="button" id="flecha-prev" class="flecha" aria-label="Productos anteriores">&#8249;</button>
+          <button type="button" id="flecha-next" class="flecha" aria-label="Productos siguientes">&#8250;</button>
+        </div>
+      </div>
+      <div id="relacionados-grid" class="carrusel-pista"></div>
     </section>
   </main>
 

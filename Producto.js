@@ -75,15 +75,46 @@
     });
   });
 
-  // Productos relacionados de la misma categoría
+  // Productos relacionados de la misma categoría (carrusel con flechas)
   const relacionados = productos
     .filter((p) => p.categoria === prod.categoria && p.id !== prod.id)
-    .slice(0, 4);
+    .slice(0, 12);
 
   const seccion = document.getElementById("relacionados");
-  const gridRel = document.getElementById("relacionados-grid");
+  const pista = document.getElementById("relacionados-grid");
+  const flechas = document.getElementById("carrusel-flechas");
+  const btnPrev = document.getElementById("flecha-prev");
+  const btnNext = document.getElementById("flecha-next");
+
   if (relacionados.length > 0) {
-    relacionados.forEach((p) => gridRel.appendChild(crearTarjeta(p)));
+    relacionados.forEach((p) => pista.appendChild(crearTarjeta(p)));
     seccion.classList.remove("oculto");
+
+    // Cuánto se mueve el carrusel con cada clic: una tarjeta y su espacio
+    function pasoCarrusel() {
+      const tarjeta = pista.querySelector(".card");
+      const espacio = parseFloat(getComputedStyle(pista).columnGap) || 0;
+      return tarjeta ? tarjeta.offsetWidth + espacio : pista.clientWidth * 0.8;
+    }
+
+    // Activa o desactiva las flechas según la posición, y las oculta si todo cabe
+    function actualizarFlechas() {
+      const cabeTodo = pista.scrollWidth <= pista.clientWidth + 2;
+      flechas.classList.toggle("oculto", cabeTodo);
+      btnPrev.disabled = pista.scrollLeft <= 2;
+      btnNext.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2;
+    }
+
+    btnPrev.addEventListener("click", () => {
+      pista.scrollBy({ left: -pasoCarrusel(), behavior: "smooth" });
+    });
+    btnNext.addEventListener("click", () => {
+      pista.scrollBy({ left: pasoCarrusel(), behavior: "smooth" });
+    });
+
+    pista.addEventListener("scroll", actualizarFlechas, { passive: true });
+    window.addEventListener("resize", actualizarFlechas);
+    window.addEventListener("load", actualizarFlechas);
+    actualizarFlechas();
   }
 })();
