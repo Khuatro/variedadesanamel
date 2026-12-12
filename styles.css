@@ -330,6 +330,143 @@ main.container { flex: 1; }
   border-radius: 44px 44px 0 0;
 }
 
+/* ---------- ENLACES EN TARJETAS ---------- */
+.card-img-link { display: block; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { color: var(--rosa); }
+
+.card-footer { display: flex; gap: 8px; }
+.card-footer .btn-whatsapp { width: auto; flex: 1; }
+
+.btn-detalle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 13px 16px;
+  border: 1.5px solid var(--rosa);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--rosa-oscuro);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-detalle:hover { background: var(--rosa); color: #fff; transform: translateY(-2px); }
+
+/* ---------- PÁGINA DE DETALLE ---------- */
+.header-detalle { padding: 34px 0 78px; }
+
+.volver {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.2s;
+}
+.volver:hover { background: rgba(255, 255, 255, 0.32); transform: translateX(-3px); }
+
+.marca-header {
+  margin-top: 14px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+#detalle { margin-top: -44px; position: relative; z-index: 2; }
+
+.detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 36px;
+  padding: 26px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 32px;
+  box-shadow: var(--sombra);
+  animation: aparecer 0.6s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.detalle-imagen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 45%, #fff 0%, var(--durazno-claro) 55%, var(--rosa-claro) 100%);
+}
+.detalle-imagen img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  padding: 30px;
+  transition: transform 0.5s cubic-bezier(.2, .8, .2, 1);
+}
+.detalle-imagen:hover img { transform: scale(1.08); }
+.detalle-imagen .badge { top: 18px; left: 18px; }
+
+.detalle-info { display: flex; flex-direction: column; justify-content: center; }
+
+.detalle-info h1 {
+  margin-bottom: 10px;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ciruela);
+}
+
+.detalle-descripcion { margin-bottom: 24px; font-size: 1rem; color: var(--tinta-suave); }
+
+.detalle-info h2 {
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rosa-oscuro);
+}
+
+.tabla-specs {
+  width: 100%;
+  margin-bottom: 26px;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--borde);
+}
+.tabla-specs th,
+.tabla-specs td { padding: 12px 16px; text-align: left; font-size: 0.92rem; }
+.tabla-specs th { width: 42%; font-weight: 600; color: var(--tinta-suave); background: var(--durazno-claro); }
+.tabla-specs td { font-weight: 600; color: var(--tinta); }
+.tabla-specs tr + tr th,
+.tabla-specs tr + tr td { border-top: 1px solid var(--borde); }
+
+.detalle-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.detalle-acciones .btn-grande { flex: 1 1 200px; padding: 16px 20px; font-size: 1rem; }
+.btn-volver-grande { display: inline-flex; margin-top: 16px; padding: 14px 26px; }
+
+.titulo-seccion {
+  margin: 56px 0 22px;
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  color: var(--ciruela);
+}
+
+@media (max-width: 820px) {
+  .detalle { grid-template-columns: 1fr; padding: 16px; gap: 22px; border-radius: 26px; }
+  .detalle-imagen { min-height: 300px; }
+  .detalle-imagen img { max-height: 340px; }
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 720px) {
   .header { padding: 42px 0 70px; border-radius: 0 0 36px 36px; }
@@ -344,6 +481,8 @@ main.container { flex: 1; }
   .card-body { padding: 14px; }
   .card h3 { font-size: 0.95rem; }
   .card p { display: none; }
+  .card-footer { flex-direction: column; }
+  .btn-detalle, .card-footer .btn-whatsapp { padding: 11px 12px; font-size: 0.85rem; }
   .badge { top: 10px; left: 10px; font-size: 0.58rem; padding: 4px 10px; }
 }
 
