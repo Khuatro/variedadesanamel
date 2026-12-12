@@ -9,10 +9,11 @@ const CARPETA_IMG = "img/";
   especificaciones: [["Aroma", "Fresco"], ["Tipo de piel", "Todo tipo"]]
   Se mostrarán en la página de detalle junto con las que se calculan solas.
 
-  Para agregar MÁS FOTOS a un producto (opcional), añade este campo:
+  Para agregar MÁS FOTOS a un producto, guarda los archivos dentro de img/
+  y añade sus nombres en este campo:
   imagenes: ["nivea-crema-lata-20ml-2.jpg", "nivea-crema-lata-20ml-3.jpg"]
   La foto de "imagen" sigue siendo la portada; las de "imagenes" se suman en la galería.
-  Todas las fotos van dentro de la carpeta img/.
+  Si el archivo no existe, se mostrará "Imagen próximamente".
 
   Ejemplo completo:
   { id: 5, nombre: "...", categoria: "piel", etiqueta: "...", descripcion: "...",
@@ -64,7 +65,7 @@ const productos = [
 const IMAGEN_RESPALDO =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400"><rect width="100%" height="100%" fill="#f1f1f1"/><text x="50%" y="50%" fill="#999" font-family="Arial" font-size="22" text-anchor="middle">Foto próximamente</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400"><rect width="100%" height="100%" fill="#f1f1f1"/><text x="50%" y="50%" fill="#999" font-family="Arial" font-size="22" text-anchor="middle">Imagen próximamente</text></svg>'
   );
 
 // Marcas que se reconocen automáticamente en el nombre del producto
