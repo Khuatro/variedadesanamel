@@ -44,8 +44,7 @@ const productos = [
   { id: 30, nombre: "Downy Beads Unstopables", categoria: "higiene-hogar", etiqueta: "Higiene y Hogar", descripcion: "Perlas de frescura intensa de larga duración para prendas.", imagen: "downy-beads-unstopables.jpg" },
   { id: 31, nombre: "Downy Aromaterapia 24.5 oz", categoria: "higiene-hogar", etiqueta: "Higiene y Hogar", descripcion: "Potenciador de aroma suave para ropa de cama y prendas.", imagen: "downy-aromaterapia-24oz.jpg" },
   { id: 32, nombre: "Alimento Húmedo Cesar", categoria: "higiene-hogar", etiqueta: "Higiene y Hogar", descripcion: "Comida gourmet húmeda para perros.", imagen: "alimento-humedo-cesar.jpg" },
-  { id: 33, nombre: "Escalera / Peldaños Multiusos", categoria: "higiene-hogar", etiqueta: "Higiene y Hogar", descripcion: "Banco de peldaños resistente y antideslizante para el hogar.", imagen: "escalera-peldanos.jpg" },
-  { id: 34, nombre: "Bolsa Reutilizable Ecológica", categoria: "higiene-hogar", etiqueta: "Higiene y Hogar", descripcion: "Bolsa reutilizable resistente ideal para compras.", imagen: "bolsa-reutilizable.jpg" }
+  { id: 33, nombre: "Escalera / Peldaños Multiusos", categoria: "higiene-hogar", etiqueta: "Higiene y Hogar", descripcion: "Banco de peldaños resistente y antideslizante para el hogar.", imagen: "escalera-peldanos.jpg" }
 ];
 
 // Imagen de respaldo si falta la foto de un producto
