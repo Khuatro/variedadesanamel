@@ -76,9 +76,14 @@
   });
 
   // Productos relacionados de la misma categoría (carrusel con flechas)
-  const relacionados = productos
-    .filter((p) => p.categoria === prod.categoria && p.id !== prod.id)
-    .slice(0, 12);
+  // Se ordenan en círculo a partir del producto actual, así cada producto
+  // muestra primero los que le siguen y la lista cambia de un producto a otro.
+  const mismaCategoria = productos.filter((p) => p.categoria === prod.categoria);
+  const posicion = mismaCategoria.findIndex((p) => p.id === prod.id);
+  const relacionados = [
+    ...mismaCategoria.slice(posicion + 1),
+    ...mismaCategoria.slice(0, posicion)
+  ].slice(0, 12);
 
   const seccion = document.getElementById("relacionados");
   const pista = document.getElementById("relacionados-grid");
