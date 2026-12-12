@@ -12,8 +12,8 @@ const productos = [
   { id: 4, nombre: "Nivea Crema Cuidado Aclarado Natural 50ml", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Crema hidratante facial y corporal de rápida absorción.", imagen: "nivea-crema-aclarado-natural-50ml.jpg" },
   { id: 5, nombre: "Nivea Crema Lata 20ml", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Crema clásica hidratante multiusos en presentación portátil.", imagen: "nivea-crema-lata-20ml.jpg" },
   { id: 6, nombre: "Nivea Body Aclarado Natural Tarro 100ml", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Crema corporal nutritiva para restaurar el tono natural de la piel.", imagen: "nivea-body-aclarado-tarro-100ml.jpg" },
-  { id: 7, nombre: "Jabón Dove (Paquete)", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Jabón en barra con 1/4 de crema humectante para piel suave.", imagen: "jabon-dove-paquete.jpg" },
-  { id: 8, nombre: "Desodorante (Presentación Familiar)", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Protección diaria de larga duración contra el sudor y mal olor.", imagen: "desodorante-familiar.jpg" },
+  { id: 7, nombre: "Jabón Dove (Unidad)", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Jabón en barra con 1/4 de crema humectante para piel suave.", imagen: "jabon-dove-paquete.jpg" },
+  { id: 8, nombre: "Desodorante Old Spice (Unidad)", categoria: "piel", etiqueta: "Cuidado de la Piel", descripcion: "Protección diaria de larga duración contra el sudor y mal olor.", imagen: "desodorante-familiar.jpg" },
 
   // --- CABELLO ---
   { id: 9, nombre: "Champú Head & Shoulders", categoria: "cabello", etiqueta: "Cabello", descripcion: "Control caspa y limpieza profunda con frescura duradera.", imagen: "champu-head-shoulders.jpg" },
